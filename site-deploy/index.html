@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3EF" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417" />
-<title>Liam Nichele, junior penetration tester</title>
-<meta name="description" content="Junior penetration tester in Italy, graduating 2027. A published sample pentest report on an ICS simulator, four security projects and drone-link intrusion detection research." />
+<title>Liam Nichele, aspiring SOC analyst</title>
+<meta name="description" content="Aspiring SOC analyst graduating in 2027. Suricata detection research on drone links, plus honeypot, malware analysis and industrial control system labs." />
 <link rel="canonical" href="https://liamnichele.ikerxen.workers.dev/" />
-<meta property="og:title" content="Liam Nichele, junior penetration tester" />
-<meta property="og:description" content="Sample pentest report, four security projects and drone-link detection research. Graduating 2027, based in Italy." />
+<meta property="og:title" content="Liam Nichele, aspiring SOC analyst" />
+<meta property="og:description" content="Drone-link detection research, four security labs and a sample report. EU citizen, relocating to the Netherlands." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://liamnichele.ikerxen.workers.dev/" />
 <meta property="og:image" content="https://liamnichele.ikerxen.workers.dev/og.png" />
@@ -31,9 +31,10 @@
       Liam Nichele
     </a>
     <nav aria-label="Sections">
-      <a href="#report">Report</a>
       <a href="#projects">Projects</a>
       <a href="#research">Research</a>
+      <a href="#report">Report</a>
+      <a href="#experience">Experience</a>
       <a class="keep" href="#contact">Contact</a>
     </nav>
   </div>
@@ -44,12 +45,12 @@
 <section class="hero" id="top">
   <div class="wide">
     <h1>Liam Nichele</h1>
-    <p class="role">Junior penetration tester</p>
-    <p class="line">I build the systems I attack, then write the report a defender can act on.</p>
+    <p class="role">Aspiring SOC analyst</p>
+    <p class="line">I build labs, attack them, and work out which alerts are real.</p>
     <ul class="facts">
-      <li>BSc (Hons) Computing, University of Derby, graduating 2027</li>
-      <li>Based in Italy, EU citizen, open to relocating in Europe</li>
-      <li>Looking for a junior pentest role or internship; red team is the long-term goal</li>
+      <li>BSc (Hons) Computing and Information Technologies, University of Derby, graduating 2027</li>
+      <li>EU citizen, currently in South Africa, relocating to the Netherlands</li>
+      <li>Looking for a junior SOC role or cybersecurity traineeship</li>
     </ul>
     <div class="actions">
       <a class="btn primary" href="mailto:liamnichele@icloud.com">Email me</a>
@@ -58,68 +59,10 @@
   </div>
 </section>
 
-<section id="report">
-  <div class="wide">
-    <h2>Sample penetration test report</h2>
-    <p class="lead">A scoped assessment of my own ICS simulator: scope, method, four findings with CVSS vectors, evidence from real runs, reproduction steps, remediation and a retest for each.</p>
-    <div class="tblwrap">
-      <table class="findings">
-        <caption>Findings in the ICS simulator report, rated with CVSS 3.1.</caption>
-        <thead><tr><th scope="col">ID</th><th scope="col">Finding</th><th scope="col">CVSS 3.1</th><th scope="col">Retest</th></tr></thead>
-        <tbody>
-          <tr><td class="id">F1</td><td class="title">PLC program can be rewritten from an unlisted host</td>
-            <td data-label="CVSS"><span class="sev high">8.2 High</span><span class="vec">AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:L</span></td><td data-label="Retest">Fixed</td></tr>
-          <tr><td class="id">F2</td><td class="title">Operator view can be replayed while the process is attacked</td>
-            <td data-label="CVSS"><span class="sev high">8.0 High</span><span class="vec">AV:A/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:H</span></td><td data-label="Retest">Detected (10 min), damage limited</td></tr>
-          <tr><td class="id">F3</td><td class="title">Setpoint writes accepted without range validation</td>
-            <td data-label="CVSS"><span class="sev high">7.7 High</span><span class="vec">AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N</span></td><td data-label="Retest">Fixed</td></tr>
-          <tr><td class="id">F4</td><td class="title">Modbus flood from the IT zone exhausts the PLC</td>
-            <td data-label="CVSS"><span class="sev med">6.5 Medium</span><span class="vec">AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</span></td><td data-label="Retest">Fixed</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="after">
-      <a class="btn primary" href="/reports/ics-sim.html">Read the report</a>
-      <a class="btn" href="/reports/ics-sim.pdf">Download report (PDF)</a>
-    </div>
-    <p class="note">This is a lab assessment. The attacks run inside the simulator through the project's own scenario runner, so it shows how I scope, test, rate and report, not how I would break a real plant.</p>
-  </div>
-</section>
-
 <section id="projects">
   <div class="wide">
-    <h2>Projects</h2>
-
-    <article class="case">
-      <div>
-        <ul class="when"><li><time datetime="2026-11-14">14 Nov</time> to <time datetime="2026-11-19">19 Nov 2026</time></li><li>Industrial control systems</li></ul>
-        <h3>ICS attack simulator</h3>
-        <p class="sum">A simulated water plant attacked by eight ATT&amp;CK for ICS scenarios.</p>
-        <dl>
-          <dt>Attack</dt><dd>Raise the caustic setpoint, replay the operator's view, rewrite PLC logic, flood Modbus.</dd>
-          <dt>Defence</dt><dd>Seven switchable mitigations, each re-run against every scenario.</dd>
-          <dt>Result</dt><dd>405 runs: no single control covers everything.</dd>
-          <dt>Limit</dt><dd>Simplified physics and a scripted operator.</dd>
-        </dl>
-        <details>
-          <summary>How it works</summary>
-          <p>A PLC with an independent safety system speaks Modbus/TCP to an operator HMI. Each scenario is mapped to ATT&amp;CK for ICS and run against a baseline, then again with each mitigation switched on, over five random seeds.</p>
-          <p>A range check stops the Oldsmar-style write but not logic changes or replayed telemetry. That is the finding the report is built around.</p>
-        </details>
-        <p class="tech">Python, Modbus/TCP, FastAPI</p>
-        <p class="links"><a href="/reports/ics-sim.html">Read the report</a><a href="https://github.com/ikerscode/ics-sim">View code on GitHub</a></p>
-      </div>
-      <figure class="exhibit">
-<pre tabindex="0">mitigations: none
-  outcome: hazard occurred
-  quality compliance 18.82%
-mitigations: eng_limits
-  outcome: prevented
-  Engineering limit rejected write
-  NAOH_SP=11100 ppm (range 0-200)</pre>
-        <figcaption>Exhibit 1: <code>python -m icssim run-scenario oldsmar --fast</code>, then with <code>--mitigations eng_limits</code>. Output reflowed to fit.</figcaption>
-      </figure>
-    </article>
+    <h2>Detection and analysis labs</h2>
+    <p class="lead">Personal lab projects, built with AI assistance. Each one states what it found and what it can't show.</p>
 
     <article class="case">
       <div>
@@ -134,7 +77,7 @@ mitigations: eng_limits
         </dl>
         <details>
           <summary>How it works</summary>
-          <p>Suricata replays a recorded capture twice, once with the Emerging Threats rules and once with mine, and the page shows which rules fired. On a link without message signing, each of the three attack classes leaves a payload pattern that a rule can match.</p>
+          <p>Suricata replays a recorded capture twice, once with the Emerging Threats rules and once with the custom set, and the page shows which rules fired. On a link without message signing, each of the three attack classes leaves a payload pattern that a rule can match.</p>
         </details>
         <p class="tech">Suricata, MAVLink, Docker, Python</p>
         <p class="links"><a href="https://github.com/ikerscode/mavlink-nids-demo">View code on GitHub</a></p>
@@ -147,7 +90,7 @@ mitigations: eng_limits
   content:"|fd|"; startswith;
   content:"|4c 00 00|"; offset:7; depth:3;
   sid:9100201; ... )</pre>
-        <figcaption>Exhibit 2: one of the 35 custom rules, wrapped and trimmed.</figcaption>
+        <figcaption>Exhibit 1: one of the 35 custom rules, wrapped and trimmed.</figcaption>
       </figure>
     </article>
 
@@ -178,7 +121,7 @@ campaigns: 5
   C02 botnet credential stuffing
       112 IPs, 5732 attempts
 exploit attempts: 1074 of 1230 HTTP requests</pre>
-        <figcaption>Exhibit 3: <code>python -m honeypot analyze</code> on simulated data, reflowed.</figcaption>
+        <figcaption>Exhibit 2: <code>python -m honeypot analyze</code> on simulated data, reflowed.</figcaption>
       </figure>
     </article>
 
@@ -208,7 +151,38 @@ dynamic : yes, 5.426 s, 58 events
        every 0.853 s, jitter 5.8%
 [medium] YARA C2_Beacon_Loop
 ATT&amp;CK  : T1029, T1071, T1571, +2 more</pre>
-        <figcaption>Exhibit 4: <code>python -m malwarelab analyze specimens/c2_beacon.py</code>, trimmed.</figcaption>
+        <figcaption>Exhibit 3: <code>python -m malwarelab analyze specimens/c2_beacon.py</code>, trimmed.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div>
+        <ul class="when"><li><time datetime="2026-11-14">14 Nov</time> to <time datetime="2026-11-19">19 Nov 2026</time></li><li>Industrial control systems</li></ul>
+        <h3>ICS attack simulator</h3>
+        <p class="sum">A simulated water plant attacked by eight ATT&amp;CK for ICS scenarios.</p>
+        <dl>
+          <dt>Attack</dt><dd>Raise the caustic setpoint, replay the operator's view, rewrite PLC logic, flood Modbus.</dd>
+          <dt>Defence</dt><dd>Seven switchable mitigations, each re-run against every scenario.</dd>
+          <dt>Result</dt><dd>405 runs: no single control covers everything.</dd>
+          <dt>Limit</dt><dd>Simplified physics and a scripted operator.</dd>
+        </dl>
+        <details>
+          <summary>How it works</summary>
+          <p>A PLC with an independent safety system speaks Modbus/TCP to an operator HMI. Each scenario is mapped to ATT&amp;CK for ICS and run against a baseline, then again with each mitigation switched on, over five random seeds.</p>
+          <p>A range check stops the Oldsmar-style write but not logic changes or replayed telemetry. That is the finding the report is built around.</p>
+        </details>
+        <p class="tech">Python, Modbus/TCP, FastAPI</p>
+        <p class="links"><a href="/reports/ics-sim.html">Read the report</a><a href="https://github.com/ikerscode/ics-sim">View code on GitHub</a></p>
+      </div>
+      <figure class="exhibit">
+<pre tabindex="0">mitigations: none
+  outcome: hazard occurred
+  quality compliance 18.82%
+mitigations: eng_limits
+  outcome: prevented
+  Engineering limit rejected write
+  NAOH_SP=11100 ppm (range 0-200)</pre>
+        <figcaption>Exhibit 4: <code>python -m icssim run-scenario oldsmar --fast</code>, then with <code>--mitigations eng_limits</code>. Output reflowed to fit.</figcaption>
       </figure>
     </article>
 
@@ -239,6 +213,34 @@ ATT&amp;CK  : T1029, T1071, T1571, +2 more</pre>
     </ul>
     <p>The lab and scoring tools are built and tested. Ethics approval comes before any attack work, and thresholds are fixed before any test run. There are no results yet, and I won't claim any until the experiments are done.</p>
     <p class="timeline-line">Proposal submitted 16 Nov 2026. Now: preparation. Next: pilot and rules (Dec to Jan), then experiments and write-up (Feb to Apr 2027).</p>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wide">
+    <h2>Sample penetration test report</h2>
+    <p class="lead">A scoped assessment of my own ICS simulator: scope, method, four findings with CVSS vectors, evidence from real runs, reproduction steps, remediation and a retest for each.</p>
+    <div class="tblwrap">
+      <table class="findings">
+        <caption>Findings in the ICS simulator report, rated with CVSS 3.1.</caption>
+        <thead><tr><th scope="col">ID</th><th scope="col">Finding</th><th scope="col">CVSS 3.1</th><th scope="col">Retest</th></tr></thead>
+        <tbody>
+          <tr><td class="id">F1</td><td class="title">PLC program can be rewritten from an unlisted host</td>
+            <td data-label="CVSS"><span class="sev high">8.2 High</span><span class="vec">AV:A/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:L</span></td><td data-label="Retest">Fixed</td></tr>
+          <tr><td class="id">F2</td><td class="title">Operator view can be replayed while the process is attacked</td>
+            <td data-label="CVSS"><span class="sev high">8.0 High</span><span class="vec">AV:A/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:H</span></td><td data-label="Retest">Detected (10 min), damage limited</td></tr>
+          <tr><td class="id">F3</td><td class="title">Setpoint writes accepted without range validation</td>
+            <td data-label="CVSS"><span class="sev high">7.7 High</span><span class="vec">AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:N</span></td><td data-label="Retest">Fixed</td></tr>
+          <tr><td class="id">F4</td><td class="title">Modbus flood from the IT zone exhausts the PLC</td>
+            <td data-label="CVSS"><span class="sev med">6.5 Medium</span><span class="vec">AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</span></td><td data-label="Retest">Fixed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="after">
+      <a class="btn primary" href="/reports/ics-sim.html">Read the report</a>
+      <a class="btn" href="/reports/ics-sim.pdf">Download report (PDF)</a>
+    </div>
+    <p class="note">This is a lab assessment. The attacks run inside the simulator through the project's own scenario runner, so it shows how I scope, test, rate and report, not how I would break a real plant.</p>
   </div>
 </section>
 
@@ -310,9 +312,9 @@ ATT&amp;CK  : T1029, T1071, T1571, +2 more</pre>
       <figcaption>I send a call. I read the echo.</figcaption>
     </figure>
     <div class="phases">
-      <p><strong>Search (recon).</strong> Read the scope and rules of engagement. Passive first, then active. Map what exists before touching it.</p>
-      <p><strong>Approach (enumeration).</strong> Services, versions, users, paths. Work out what is exploitable and why.</p>
-      <p><strong>Terminal buzz (action).</strong> Short and precise, only inside scope. Then write it up so someone else can reproduce and fix it.</p>
+      <p><strong>Search (triage).</strong> Look across the alerts. Learn what normal traffic looks like, then pick out what does not fit.</p>
+      <p><strong>Approach (investigate).</strong> Follow the source, the traffic and the timeline. Work out whether the alert is real and what it touches.</p>
+      <p><strong>Terminal buzz (act).</strong> Escalate or contain, quickly and precisely. Then write it up so the next person can pick it up.</p>
     </div>
     <div class="rules">
       <h3>Rules I work by</h3>
@@ -326,22 +328,37 @@ ATT&amp;CK  : T1029, T1071, T1571, +2 more</pre>
   </div>
 </section>
 
+<section id="experience">
+  <div class="wide">
+    <h2>Leading technical teams</h2>
+    <p class="lead">I haven't worked in security yet. My strongest experience is leading solar design teams, where checking the detail was the job.</p>
+    <ul class="rq xp">
+      <li><strong>Head of Design, Alumo Energy</strong> (2022 to 2024). Led design teams, ran quality control and built KPI tracking. One of five roles there in two years, starting as a junior designer.</li>
+      <li><strong>AI Automation Engineer, Stealth Kairos Labs</strong> (August 2026 to present). Design automations, train and deploy AI agents, and implement new software with engineering documents written before and after each change.</li>
+      <li><strong>Team Lead, Impact</strong> (February to August 2026). Led a remote team, managed its training and owned reporting and data work.</li>
+      <li><strong>Sales Development, Guitar Zoom</strong> (2025 to 2026). Qualified inbound leads and organised training.</li>
+      <li><strong>AI Solutions Consultant, Immersive Fox</strong> (2024 to 2025). Presented AI products to prospective customers.</li>
+      <li><strong>PC Technician, freelance</strong> (2021 to 2022). Hardware, software, databases and client support.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="toolkit">
   <div class="wide">
     <h2>Toolkit</h2>
     <p class="lead">Each item links to where I used it.</p>
     <div class="cols">
-      <div><h3>Protocols and frameworks</h3><ul>
-        <li>ATT&amp;CK and ATT&amp;CK for ICS: <a href="https://github.com/ikerscode/ics-sim">ics-sim</a></li>
-        <li>Modbus/TCP and MAVLink: <a href="https://github.com/ikerscode/mavlink-nids-demo">mavlink-nids-demo</a></li>
-        <li>tshark and scapy: <a href="https://github.com/ikerscode/ai-ids">ai-ids</a></li>
-        <li>CVSS 3.1 scoring: <a href="/reports/ics-sim.html">sample report</a></li>
-      </ul></div>
       <div><h3>Detection and analysis</h3><ul>
         <li>Suricata rules: <a href="https://github.com/ikerscode/mavlink-nids-demo">mavlink-nids-demo</a></li>
         <li>YARA and strace: <a href="https://github.com/ikerscode/malware-lab">malware-lab</a></li>
         <li>STIX 2.1 and public feeds: <a href="https://github.com/ikerscode/threat-intel">threat-intel</a></li>
         <li>Campaign analysis: <a href="https://github.com/ikerscode/honeypot-net">honeypot-net</a></li>
+      </ul></div>
+      <div><h3>Protocols and frameworks</h3><ul>
+        <li>ATT&amp;CK and ATT&amp;CK for ICS: <a href="https://github.com/ikerscode/ics-sim">ics-sim</a></li>
+        <li>Modbus/TCP and MAVLink: <a href="https://github.com/ikerscode/mavlink-nids-demo">mavlink-nids-demo</a></li>
+        <li>tshark and scapy: <a href="https://github.com/ikerscode/ai-ids">ai-ids</a></li>
+        <li>CVSS 3.1 scoring: <a href="/reports/ics-sim.html">sample report</a></li>
       </ul></div>
       <div><h3>Build</h3><ul>
         <li>Python, Bash, SQL</li>
@@ -356,7 +373,7 @@ ATT&amp;CK  : T1029, T1071, T1571, +2 more</pre>
 <section id="contact">
   <div class="wide">
     <h2>Let's talk</h2>
-    <p class="lead">I'm looking for a junior penetration testing or security role, or an internship, with a team that will teach me. I document everything and I own my mistakes.</p>
+    <p class="lead">I'm looking for a junior SOC role or cybersecurity traineeship in the Netherlands, with a team that will teach me. I document everything and I own my mistakes.</p>
     <ul class="contact-list">
       <li><a href="mailto:liamnichele@icloud.com">Email <span>liamnichele@icloud.com</span></a></li>
       <li><a href="https://www.linkedin.com/in/liam-nichele-920a0022a">LinkedIn <span>liam-nichele</span></a></li>

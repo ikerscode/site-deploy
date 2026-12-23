@@ -210,3 +210,5 @@ footer .wide{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:
   .rpt h2{margin-top:var(--s6)}
   .finding{padding:var(--s4) 0}
 }
+
+.xp li{padding-left:0}
